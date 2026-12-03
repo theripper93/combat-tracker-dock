@@ -1,6 +1,7 @@
 import { MODULE_ID} from "../main.js";
 import Sortable from "../sortable.js";
 import { HandlebarsApplication, mergeClone } from "../lib/utils.js";
+import { getResourceChoices } from "../lib/resources.js";
 
 export class AttributesConfig extends HandlebarsApplication {
     constructor () {
@@ -39,9 +40,7 @@ export class AttributesConfig extends HandlebarsApplication {
     }
 
     _prepareContext(options) {
-        const attributes = TokenDocument.implementation.getTrackedAttributes();
-        attributes.bar.forEach(a => a.push("value"));
-        const attributeChoices = (TokenDocument.implementation.getTrackedAttributeChoices(attributes));
+        const attributeChoices = getResourceChoices();
 
         const saveButton = {
             type: "submit",

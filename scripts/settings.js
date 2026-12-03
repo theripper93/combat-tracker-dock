@@ -1,4 +1,5 @@
 import { AttributesConfig } from "./app/AttributesConfig.js";
+import { CustomResourcesConfig } from "./app/CustomResourcesConfig.js";
 import {registerSystemSettings} from "./systems.js";
 import { MODULE_ID } from "./main.js";
 
@@ -26,6 +27,24 @@ export function registerSettings() {
         scope: "world",
         restricted: true,
         type: AttributesConfig,
+    });
+
+    game.settings.register(MODULE_ID, "customResources", {
+        scope: "world",
+        config: false,
+        type: Array,
+        default: [],
+        onChange: () => ui.combatDock?.refresh(),
+    });
+
+    game.settings.registerMenu(MODULE_ID, "customResourcesMenu", {
+        name: game.i18n.localize(`${MODULE_ID}.settings.customResourcesMenu.name`),
+        label: game.i18n.localize(`${MODULE_ID}.settings.customResourcesMenu.label`),
+        hint: game.i18n.localize(`${MODULE_ID}.settings.customResourcesMenu.hint`),
+        icon: "fas fa-sliders",
+        scope: "world",
+        restricted: true,
+        type: CustomResourcesConfig,
     });
 
     game.settings.register(MODULE_ID, "direction", {
@@ -362,6 +381,33 @@ export function registerSettings() {
         type: Boolean,
         default: false,
         onChange: () => ui.combatDock?.refresh(),
+    });
+
+    game.settings.register(MODULE_ID, "autoStartCombat", {
+        name: "combat-tracker-dock.settings.autoStartCombat.name",
+        hint: "combat-tracker-dock.settings.autoStartCombat.hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
+    });
+
+    game.settings.register(MODULE_ID, "autoDefeated", {
+        name: "combat-tracker-dock.settings.autoDefeated.name",
+        hint: "combat-tracker-dock.settings.autoDefeated.hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
+    });
+
+    game.settings.register(MODULE_ID, "autoEndCombat", {
+        name: "combat-tracker-dock.settings.autoEndCombat.name",
+        hint: "combat-tracker-dock.settings.autoEndCombat.hint",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: false,
     });
 
     game.settings.register(MODULE_ID, "portraitImageBorder", {

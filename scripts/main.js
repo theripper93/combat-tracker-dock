@@ -4,6 +4,7 @@ import {CombatDock} from './app/CombatDock.js';
 import {CombatantPortrait} from './app/CombatantPortrait.js';
 import {defaultAttributesConfig, generateDescription} from './systems.js';
 import { showWelcome } from './lib/welcome.js';
+import { registerAutomation } from './lib/automation.js';
 import "../scss/module.scss";
 
 export const MODULE_ID = 'combat-tracker-dock';
@@ -31,6 +32,7 @@ Hooks.once('init', function () {
 Hooks.on('ready', () => {
     registerSettings();
     initConfig();
+    registerAutomation();
     const currentCombat = getCurrentCombat();
     if(currentCombat && !ui.combatDock && game.settings.get("core", "noCanvas")) {
         new CONFIG.combatTrackerDock.CombatDock(currentCombat).render(true);

@@ -8,6 +8,9 @@
         "contextMenu": {
             "setAsCurrent": "Set as current combatant"
         },
+        "customResources": {
+            "group": "Custom"
+        },
         "combatConfig": {
             "portraitResource": {
                 "label": "Portrait Bar",
@@ -203,6 +206,18 @@
                 "name": "Hide Enemy Initiative",
                 "hint": "Hide enemy initiative in the tooltip and portrait."
             },
+            "autoStartCombat": {
+                "name": "Auto Start Combat",
+                "hint": "Start the combat automatically once every combatant has an initiative."
+            },
+            "autoDefeated": {
+                "name": "Auto Mark Defeated",
+                "hint": "Mark combatants that are not owned by a player as defeated when their health reaches zero, and remove the mark when it goes back above zero. Requires the TheRipper93's System Abstraction module and a supported system."
+            },
+            "autoEndCombat": {
+                "name": "Auto End Combat",
+                "hint": "Ask to end the combat when every combatant that is not owned by a player is defeated."
+            },
             "attributesMenu": {
                 "name": "Tooltip Attributes",
                 "label": "Configure Attributes",
@@ -224,6 +239,30 @@
                     "add": "Add Attribute",
                     "reset": "Reset Defaults",
                     "notes": "Leave the Attribute field blank to remove it."
+                }
+            },
+            "customResourcesMenu": {
+                "name": "Custom Resources",
+                "label": "Advanced",
+                "hint": "Define custom resources by data path. They are added to the resource dropdowns of the combat configuration and to the tooltip attributes.",
+                "reset": "Reset to Default",
+                "resetWarning": "Are you sure you want to remove all custom resources?",
+                "form": {
+                    "label": {
+                        "name": "Label"
+                    },
+                    "attr": {
+                        "name": "Value",
+                        "choose": "Choose Attribute"
+                    },
+                    "max": {
+                        "name": "Max",
+                        "choose": "Choose Attribute"
+                    },
+                    "save": "Save & Close",
+                    "add": "Add Resource",
+                    "reset": "Reset Defaults",
+                    "notes": "Paths are relative to the actor's system data (e.g. <code>attributes.hp.value</code>). Max can be a data path or a number; leave it blank for a property instead of a bar. Leave the Value field blank to remove a resource."
                 }
             },
             "resource": {

@@ -1,5 +1,6 @@
 import { MODULE_ID } from "../main.js";
 import { generateDescription, getInitiativeDisplay, getSystemIcons } from "../systems.js";
+import { getCustomBar, getCustomBarMax } from "../lib/resources.js";
 
 export class CombatantPortrait {
     constructor(combatant) {
@@ -218,9 +219,13 @@ export class CombatantPortrait {
 
         if (!resource) return { max, value, percentage };
 
-        max = foundry.utils.getProperty(this.actor.system, resource + ".max") ?? foundry.utils.getProperty(this.actor.system, resource.replace("value", "") + "max");
+        const customBar = getCustomBar(resource);
+
+        max = customBar ? getCustomBarMax(this.actor, customBar) : foundry.utils.getProperty(this.actor.system, resource + ".max") ?? foundry.utils.getProperty(this.actor.system, resource.replace("value", "") + "max");
 
         value = foundry.utils.getProperty(this.actor.system, resource) ?? foundry.utils.getProperty(this.actor.system, resource + ".value");
+
+        if (customBar && (value ?? null) === null) max = undefined;
 
         if (max !== undefined && value !== undefined && Number.isNumeric(max) && Number.isNumeric(value)) percentage = Math.min(Math.max( Math.round((value / max) * 100) , 0) , 100);
 

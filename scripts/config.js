@@ -1,14 +1,14 @@
 import { MODULE_ID } from "./main.js";
+import { addCoreResourceChoices, getResourceChoices } from "./lib/resources.js";
 
 export function initConfig() {
 
     Hooks.on("renderCombatTrackerConfig", (app, html, data) => {
         if (!game.user.isGM) return;
-        const attributes = TokenDocument.implementation.getTrackedAttributes();
-        attributes.bar.forEach(a => a.push("value"));
-        const attributeChoices = TokenDocument.implementation.getTrackedAttributeChoices(attributes)
+        addCoreResourceChoices(html);
+        const attributeChoices = getResourceChoices();
         attributeChoices.unshift({label: "None", value: ""})
-        const attributeBarChoices = TokenDocument.implementation.getTrackedAttributeChoices({bar: attributes.bar, value: []})
+        const attributeBarChoices = getResourceChoices({barsOnly: true});
         attributeBarChoices.unshift({label: "None", value: ""})
         const compiled = Handlebars.compile(`<select name="flags.${MODULE_ID}.resource">{{selectOptions options selected=value}}</select>`)
         const compiled2 = Handlebars.compile(`<select name="flags.${MODULE_ID}.portraitResource">{{selectOptions options selected=value}}</select>`)
