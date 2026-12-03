@@ -11,6 +11,9 @@
         "customResources": {
             "group": "Custom"
         },
+        "requirements": {
+            "autoDefeated": "Auto Mark Defeated setting"
+        },
         "combatConfig": {
             "portraitResource": {
                 "label": "Portrait Bar",

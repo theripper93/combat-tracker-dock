@@ -83,6 +83,16 @@ function onCreateActiveEffect(effect) {
     }
 }
 
+export function registerRequirements() {
+    Hooks.once(`${SYSTEM_ABSTRACTION_ID}.registerRequirements`, (requirements) => {
+        const reason = game.i18n.localize(`${MODULE_ID}.requirements.autoDefeated`);
+        requirements.register(MODULE_ID, [
+            { id: "health.current", optional: true, reason },
+            { id: "health.maximum", optional: true, reason },
+        ]);
+    });
+}
+
 export function registerAutomation() {
     for (const combat of game.combats) combat.combatants.forEach(trackCombatant);
     Hooks.on("createCombatant", trackCombatant);
