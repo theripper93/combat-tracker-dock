@@ -439,8 +439,10 @@ export class CombatDock extends HandlebarsApplication {
 
     _onCombatTurn(combat, updates) {
         if (combat !== this.combat) return;
-        if (!("turn" in updates) && !("round" in updates)) return;
+        const initiativeChanged = "combatants" in updates;
+        if (!("turn" in updates) && !("round" in updates) && !initiativeChanged) return;
         if ("round" in updates) this._onRoundChange();
+        if (initiativeChanged) this.portraits.sort((a, b) => this.combat.turns.indexOf(a.combatant) - this.combat.turns.indexOf(b.combatant));
 
         if (this._playAnimation && this.sortedCombatants.length > 0) {
             this._playAnimation = false;
