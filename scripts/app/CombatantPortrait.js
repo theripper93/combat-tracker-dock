@@ -18,8 +18,10 @@ export class CombatantPortrait {
         this._renderId = 0;
         this.resolve = null;
         this.ready = new Promise((res) => (this.resolve = res));
-        this._hasTakenTurn = this.combat.round ?? 0 <= 1;
-        if (!game.settings.get(MODULE_ID, "hideFirstRound")) this._hasTakenTurn = true;
+        const turnIndex = this.combat.turns.indexOf(combatant);
+        this._hasTakenTurn = !game.settings.get(MODULE_ID, "hideFirstRound")
+            || this.combat.round > 1
+            || (this.combat.started && turnIndex >= 0 && turnIndex <= this.combat.turn);
         this.activateCoreListeners();
         this.renderInner();
     }

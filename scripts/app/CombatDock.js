@@ -229,7 +229,17 @@ export class CombatDock extends HandlebarsApplication {
         round.innerHTML = this.isVertical ? `<i class="fal fa-angle-down"></i>${this.combat.round + afterHalf}` : `<i class="fal fa-angle-right"></i>${this.combat.round + afterHalf}`;
     }
 
+    updateVisibility() {
+        if (this._closed || !this.element || this._playAnimation) return;
+        const visible = game.settings.get(MODULE_ID, "showCarousel");
+        this.element.classList.toggle("hidden", !visible);
+        document.body.classList.toggle("ctd-dock-visible", visible);
+        document.body.classList.toggle("combat-dock-docked", visible && this.isDocked);
+        if (visible) this.centerCurrentCombatant();
+    }
+
     playIntroAnimation(easing = "cubic-bezier(0.22, 1, 0.36, 1)") {
+        if (!game.settings.get(MODULE_ID, "showCarousel")) return this.updateVisibility();
         Hooks.callAll("combatDock:playIntroAnimation", this);
 
         const duration = CONFIG.combatTrackerDock.INTRO_ANIMATION_DURATION;
@@ -267,12 +277,7 @@ export class CombatDock extends HandlebarsApplication {
             if (isVertical) this.centerCurrentCombatant();
         }, totalAnimationTime + duration);
 
-        setTimeout(() => {
-            if (this._closed) return;
-            this.element.classList.remove("hidden");
-            document.body.classList.add("ctd-dock-visible");
-            if (!isVertical) this.centerCurrentCombatant();
-        }, 10);
+        setTimeout(() => this.updateVisibility(), 10);
     }
 
     autosize() {
@@ -359,7 +364,6 @@ export class CombatDock extends HandlebarsApplication {
     }
 
     appendHtml(){
-        document.body.classList.toggle("combat-dock-docked", this.isDocked);
         if (this.isDocked) {
             return document.querySelector("#ui-top").prepend(this.element);
         }

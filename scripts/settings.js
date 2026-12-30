@@ -47,6 +47,16 @@ export function registerSettings() {
         type: CustomResourcesConfig,
     });
 
+    game.settings.register(MODULE_ID, "showCarousel", {
+        name: "combat-tracker-dock.settings.showCarousel.name",
+        hint: "combat-tracker-dock.settings.showCarousel.hint",
+        scope: "user",
+        config: true,
+        type: Boolean,
+        default: true,
+        onChange: () => ui.combatDock?.updateVisibility(),
+    });
+
     game.settings.register(MODULE_ID, "direction", {
         name: "combat-tracker-dock.settings.direction.name",
         hint: "combat-tracker-dock.settings.direction.hint",

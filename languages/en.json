@@ -30,6 +30,10 @@
                 }
             },
             "integration": "Integration",
+            "showCarousel": {
+                "name": "Show Combat Carousel",
+                "hint": "Show the combat carousel for your user in this world. You can still use the sidebar combat tracker when the carousel is hidden."
+            },
             "floatingSize": {
                 "name": "Floating Size",
                 "hint": "The size of the floating window. The larger the value, the larger the window will be. This will not affect the Horizontal (Docked) mode."
